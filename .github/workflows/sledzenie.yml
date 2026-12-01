@@ -3,7 +3,7 @@ name: LAPP - kabinet i śledzenie dostaw (tylko odczyt)
 permissions: { contents: read, actions: write }
 on:
   schedule:
-    - cron: '10 6,12 * * 1-5'
+    - cron: '10 5-15/2 * * 1-5'
     - cron: '10 9 * * 6'
   workflow_dispatch:
 jobs:
