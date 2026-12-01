@@ -6,6 +6,9 @@ on:
     - cron: '25 7,14 * * 1-5'
     - cron: '25 10 * * 6'
   workflow_dispatch:
+concurrency:   # 01.12.2026: bez równoległych przebiegów (24.11 dwa naraz wysłały ten sam mail 2 razy)
+  group: raporty
+  cancel-in-progress: false
 jobs:
   raporty:
     runs-on: ubuntu-latest
