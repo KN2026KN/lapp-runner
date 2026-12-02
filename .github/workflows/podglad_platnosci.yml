@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/podglad_platnosci.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - podgląd schemy płatności (tylko właściciel)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on: workflow_dispatch
 jobs:
   j:

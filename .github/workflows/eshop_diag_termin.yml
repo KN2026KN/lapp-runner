@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/eshop_diag_termin.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - eShop diagnostyka terminu dostawy (tylko odczyt)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs: { art: { default: '0034305' } }

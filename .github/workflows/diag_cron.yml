@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/diag_cron.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - diagnostyka cron (tylko odczyt)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on: workflow_dispatch
 jobs:
   d:

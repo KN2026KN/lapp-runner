@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/koszyk_kupon_web.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - kod rabatowy przez stronę koszyka (sprawdzenie)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:

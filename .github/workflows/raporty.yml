@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/raporty.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - raporty dla bota
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   schedule:
     - cron: '25 7,14 * * 1-5'

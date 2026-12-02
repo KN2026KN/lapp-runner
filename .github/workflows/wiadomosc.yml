@@ -2,6 +2,9 @@
 name: LAPP - jednorazowa wiadomość bota (ręcznie)
 # 19.11.2026: np. poprawka w grupie po błędnym komunikacie bota. komu: grupa / wlasciciel
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:

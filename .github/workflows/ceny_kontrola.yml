@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/ceny_kontrola.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - czy eShop zaktualizował ceny wg oferty
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   schedule: [{ cron: '23 9,13 * * 1-5' }]   # dni robocze, ok. 10:23 i 14:23 (zima) czasu polskiego
   workflow_dispatch:

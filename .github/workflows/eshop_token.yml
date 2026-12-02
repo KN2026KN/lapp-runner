@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/eshop_token.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - eShop logowanie (token dla bota)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   schedule:
     - cron: '45 4,8,12 * * 1-5'

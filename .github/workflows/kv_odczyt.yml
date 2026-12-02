@@ -2,6 +2,9 @@
 name: LAPP - odczyt klucza KV do repo (diagnostyka)
 # 20.11.2026: repo publiczne kasuje logi - wartość klucza zapisujemy w prywatnym repo (data/log/kv/<klucz>.json)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:

@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/proforma.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - proforma (sprawdzenie, do grupy, stan płatności)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:

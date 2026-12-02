@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/sledzenie.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - kabinet i śledzenie dostaw (tylko odczyt)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   schedule:
     - cron: '10 5-15/2 * * 1-5'

@@ -2,6 +2,9 @@
 name: LAPP - wysyłka zapytań (automatyczna analiza raz w miesiącu)
 # 19.11.2026: uruchamia worker w pierwszy dzień roboczy miesiąca; ręcznie: tylko_log=1 -> bez zmiany parametrów i bez wiadomości
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:

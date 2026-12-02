@@ -1,6 +1,9 @@
 # WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/wykres_cen.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - wykres historii cen (na żądanie z bota)
 permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs: { art: { description: 'Artykuł', required: true }, chat: { description: 'Czat Telegram', required: true } }
