@@ -3,7 +3,7 @@ name: LAPP - diagnostyka Track & Trace (tylko odczyt)
 permissions: { contents: read, actions: write }
 on:
   workflow_dispatch:
-    inputs: { nr: { default: '2107201771' } }
+    inputs: { nr: { description: 'numer zamówienia', default: '' } }
 jobs:
   d:
     runs-on: ubuntu-latest
