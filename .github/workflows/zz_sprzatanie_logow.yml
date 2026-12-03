@@ -30,6 +30,7 @@ on:
       - "LAPP - kod rabatowy w koszyku (zostaw=tak - kod zostaje w koszyku do zamówienia)"
       - "LAPP - zrzut koszyka eShop do repo (tylko odczyt)"
       - "LAPP - odczyt klucza KV do repo (diagnostyka)"
+      - "LAPP - zapis klucza KV (ręcznie, np. wyczyszczenie kolejki zapytań)"
       - "LAPP - odświeżenie menu bota (grupa i właściciel)"
       - "LAPP - pismo o zaległych płatnościach do grupy"
       - "LAPP - nazwy bota i grupy"

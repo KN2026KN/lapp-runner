@@ -20,6 +20,7 @@ jobs:
       - name: Zapis
         if: always()
         run: |
+          mkdir -p data/log; tail -c 20000 /tmp/przebieg.log 2>/dev/null | grep -viE 'token|secret|passw|hasl|bearer|authorization' > data/log/przebieg_bot_init.txt || true; git add data/log/przebieg_bot_init.txt || true
           git config user.name "keura-robot"; git config user.email "robot@keura.eu"
           git add -A bot data/log
           git commit -m "Bot LAPP: konfiguracja" || true

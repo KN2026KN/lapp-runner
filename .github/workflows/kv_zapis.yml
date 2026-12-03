@@ -1,5 +1,10 @@
+# WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/kv_zapis.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
 name: LAPP - zapis klucza KV (ręcznie, np. wyczyszczenie kolejki zapytań)
 # 03.12.2026: właściciel - zatrzymanie zapytania do LAPP (lapp:zap:q -> [])
+permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
   workflow_dispatch:
     inputs:
