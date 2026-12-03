@@ -1,0 +1,28 @@
+# 03.12.2026: plik z Telegrama (np. Excel zamówienia) do prywatnego repo keura-lapp (data/log/tg/) - diagnostyka
+name: LAPP - plik z Telegrama do repo prywatnego
+permissions: { contents: read }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
+on:
+  workflow_dispatch:
+    inputs:
+      file_id: { required: true }
+      nazwa: { required: true }
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          F: ${{ inputs.file_id }}
+          N: ${{ inputs.nazwa }}
+        run: |
+          P=$(curl -s "https://api.telegram.org/bot$TG/getFile?file_id=$F" | jq -r '.result.file_path')
+          mkdir -p data/log/tg; curl -s -o "data/log/tg/$N" "https://api.telegram.org/file/bot$TG/$P"
+          git config user.name 'lapp-robot'; git config user.email 'robot@keura.eu'
+          git add data/log/tg; git commit -qm "TG: plik $N" || true
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
