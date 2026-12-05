@@ -10,6 +10,7 @@ on:
       - "LAPP - czy eShop zaktualizował ceny wg oferty"
       - "LAPP - diagnostyka cron (tylko odczyt)"
       - "LAPP - diagnostyka poczty"
+      - "LAPP - diagnostyka terminów dostawy (tylko odczyt)"
       - "LAPP - diagnostyka Track & Trace (tylko odczyt)"
       - "LAPP - diagnostyka zapytań (tylko odczyt)"
       - "LAPP - eShop diagnostyka bota"
