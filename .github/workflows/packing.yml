@@ -61,4 +61,4 @@ jobs:
           [ "${{ inputs.wyslij }}" = 1 ] || [ -n "${{ inputs.poprawka }}" ] && git add dokumenty/Отгрузка
           git add dane/kabinet.json dane/spakowane.json; git commit -qm "LAPP: finalny Packing List" || true
           git pull --rebase -q || true; git push -q || true
-          gh workflow run raporty.yml --ref main || true
+          gh workflow run raporty.yml --ref main -R "${{ github.repository }}" || true
