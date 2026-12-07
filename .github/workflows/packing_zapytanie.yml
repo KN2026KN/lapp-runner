@@ -9,6 +9,8 @@ on:
     inputs:
       wyslij: { description: 'Wysłać właścicielowi (1) czy podgląd (0)', default: '1' }
       dopak: { description: 'Dodać pozycje, które dotrą dziś/jutro (1)', default: '0' }
+      ocz_do: { description: 'Oczekiwane do daty RRRR-MM-DD (puste = następny dzień roboczy)', default: '' }
+      odbior: { description: 'Zdanie o planowanym odbiorze (PL), puste = bez', default: '' }
 jobs:
   p:
     runs-on: ubuntu-latest
@@ -20,6 +22,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           DOPAK: ${{ inputs.dopak }}
+          OCZ_DO: ${{ inputs.ocz_do }}
+          ODBIOR: ${{ inputs.odbior }}
         run: python3 robot/packing_zapytanie.py $([ "${{ inputs.wyslij }}" = 1 ] && echo --wyslij)
       - if: inputs.wyslij == '1'
         run: |
