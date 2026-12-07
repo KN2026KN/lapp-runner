@@ -15,7 +15,7 @@ jobs:
       TG: ${{ secrets.TELEGRAM_TOKEN }}
       GHT: ${{ secrets.PRIV_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
       - name: Wdrożenie
         run: |

@@ -5,15 +5,12 @@ defaults:
   run:
     shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
 on:
-  schedule:
-    - cron: '10 5-15/2 * * 1-5'
-    - cron: '10 9 * * 6'
   workflow_dispatch:
 jobs:
   s:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
       - uses: actions/cache@v4   # 11.11.2026: Chromium z pamięci podręcznej
         with:

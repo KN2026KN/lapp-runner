@@ -13,7 +13,7 @@ jobs:
       TG: ${{ secrets.TELEGRAM_TOKEN }}
       A: https://api.cloudflare.com/client/v4/accounts/65af2776afd17487e6801b72986aed5a
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
       - name: Kolejka poczty
         run: |

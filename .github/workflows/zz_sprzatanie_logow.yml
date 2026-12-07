@@ -48,6 +48,7 @@ on:
       - "LAPP - raporty dla bota"
       - "LAPP - kabinet i śledzenie dostaw (tylko odczyt)"
       - "LAPP - test wyceny eShop (tylko log)"
+      - "LAPP - plik z Telegrama do repo prywatnego"
       - "LAPP - poprawienie wiadomości bota w grupie (edycja, bez usuwania)"
       - "LAPP - jednorazowa wiadomość bota (ręcznie)"
       - "Cloudflare - odbiornik botów"
