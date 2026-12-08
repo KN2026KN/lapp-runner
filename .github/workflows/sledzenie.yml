@@ -31,7 +31,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git config user.name "keura-robot"; git config user.email "robot@keura.eu"
-          git add dane/sledzenie.json dane/kabinet.json; git add dane/przewoznicy_znani.json 2>/dev/null || true
+          git add dane/sledzenie.json dane/kabinet.json dane/tranzyt.json; git add dane/przewoznicy_znani.json 2>/dev/null || true
           if git commit -qm "LAPP: śledzenie dostaw"; then
             git pull --rebase -q || true; git push -q || true
             gh workflow run raporty.yml --ref main -R "${{ github.repository }}" || true
