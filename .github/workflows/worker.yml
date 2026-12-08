@@ -38,6 +38,7 @@ jobs:
           if [ -z "$D1" ]; then curl -s -X POST -H "$H" -H 'content-type: application/json' $A/d1/database -d '{"name":"lapp-kv"}' > /tmp/d1n.json; jq -c '{d1_nowa: .success, bledy: .errors}' /tmp/d1n.json >> $LOG || true; D1=$(jq -r '.result.uuid // empty' /tmp/d1n.json); fi
           curl -s -X POST -H "$H" -H 'content-type: application/json' "$A/d1/database/$D1/query" -d '{"sql":"CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, b INTEGER DEFAULT 0, exp INTEGER, meta TEXT)"}' | jq -c '{d1_tabela: .success}' >> $LOG
           MAG=kv; grep -qx keura-boty .github/narzedzia/kvd1/WLACZONE 2>/dev/null && MAG=d1
+          if [ -z "$D1" ]; then MAG=kv; sed -i '/^\[\[d1_databases\]\]/,/^database_id/d' worker/wrangler.toml; fi   # brak bazy (np. token bez uprawnień D1) - zostaje KV
           sed -i "s/__D1_ID__/$D1/; s/__MAGAZYN__/$MAG/" worker/wrangler.toml
           echo "d1: $D1, magazyn: $MAG" >> $LOG
           HOOK=$(printf '%s' "$TG" | sha256sum | cut -c1-48)
