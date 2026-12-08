@@ -20,5 +20,5 @@ jobs:
         run: python3 robot/packing_plan.py
       - run: |
           git config user.name "keura-robot"; git config user.email "robot@keura.eu"
-          git add "dokumenty/Отгрузка/Zapytania" 2>/dev/null; git commit -qm "LAPP: prośba o spakowanie (plan)" || true
+          git add -A dokumenty || true; git commit -qm "LAPP: prośba o spakowanie (plan)" || true
           git pull --rebase -q || true; git push -q || true
