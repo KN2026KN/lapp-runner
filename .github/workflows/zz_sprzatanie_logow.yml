@@ -42,6 +42,7 @@ on:
       - "LAPP - oferta ponownie (usuń nieaktualne + tabela i ceny eShop do grupy)"
       - "LAPP - finalny Packing List (Excel) po odpowiedzi magazynu"
       - "LAPP - ostatni Packing List dla „Упаковано” (zapis wskaźnika w KV)"
+      - "LAPP - plan pakowania (Packing List, gdy przesyłki do dnia pakowania wyjechały)"
       - "LAPP - prośba o spakowanie (Excel z WZ dla magazynu)"
       - "LAPP - ponowna wiadomość o paletach (format z WZ)"
       - "LAPP - podgląd schemy płatności (tylko właściciel)"

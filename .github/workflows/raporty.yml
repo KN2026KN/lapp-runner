@@ -130,6 +130,10 @@ jobs:
             echo "{\"k\":\"$k\",\"success\":$ok}" | tee -a data/log/raporty.txt
             [ "$ok" = true ] && { sed -i "/^raport:$k /d" dane/kv_hash.txt; echo "$h" >> dane/kv_hash.txt; }
           done
+      - name: Plan pakowania (08.12.2026) - Packing List, gdy przesyłki do wybranego dnia wyjechały
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: python3 robot/packing_plan.py | tee data/log/packing_plan.txt || echo 'packing_plan - błąd, dalej'
       - name: Kontrola faktur z zamówieniami (08.12.2026) - informacja do grupy, gdy coś się nie zgadza
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
