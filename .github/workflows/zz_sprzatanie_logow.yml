@@ -30,6 +30,7 @@ on:
       - "LAPP - kod rabatowy przez stronę koszyka (sprawdzenie)"
       - "LAPP - kod rabatowy w koszyku (zostaw=tak - kod zostaje w koszyku do zamówienia)"
       - "LAPP - zrzut koszyka eShop do repo (tylko odczyt)"
+      - "Cloudflare KV - zużycie (diagnostyka)"
       - "LAPP - odczyt klucza KV do repo (diagnostyka)"
       - "LAPP - zapis klucza KV (ręcznie, np. wyczyszczenie kolejki zapytań)"
       - "LAPP - odświeżenie menu bota (grupa i właściciel)"

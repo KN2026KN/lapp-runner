@@ -1,0 +1,24 @@
+# WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/kv_diag.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
+name: Cloudflare KV - zużycie (diagnostyka)
+permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - run: python3 robot/kv_diag.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Zapis
+        if: always()
+        run: |
+          mkdir -p data/log; tail -c 20000 /tmp/przebieg.log 2>/dev/null | grep -viE 'token|secret|passw|hasl|bearer|authorization' > data/log/przebieg_kv_diag.txt || true; git add data/log/przebieg_kv_diag.txt || true
+          git config user.name "keura-robot"; git config user.email "robot@keura.eu"
+          git add data/log/kv_zuzycie.txt || true
+          git commit -qm "KV: zużycie" && (git pull --rebase -q; git push -q) || true
