@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - run: bash .github/narzedzia/kvd1/instaluj.sh
       - uses: actions/cache@v4   # 11.11.2026: Chromium z pamięci podręcznej
         with:
           path: ~/.cache/ms-playwright

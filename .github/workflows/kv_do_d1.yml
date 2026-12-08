@@ -1,0 +1,29 @@
+# WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/kv_do_d1.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
+name: Magazyn KV -> D1 (przeniesienie, raport bez wartości)
+permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
+on:
+  workflow_dispatch:
+    inputs:
+      przestrzen: { description: 'keura-boty albo keura-bot', required: true, default: 'keura-boty' }
+      tryb: { description: 'pelna, uzupelnij albo sprawdz', required: true, default: 'sprawdz' }
+jobs:
+  d1:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - run: bash .github/narzedzia/kvd1/instaluj.sh
+      - name: Przeniesienie
+        run: python3 robot/kv_do_d1.py "${{ inputs.przestrzen }}" "${{ inputs.tryb }}"
+      - name: Zapis
+        if: always()
+        run: |
+          mkdir -p data/log; tail -c 20000 /tmp/przebieg.log 2>/dev/null | grep -viE 'token|secret|passw|hasl|bearer|authorization' > data/log/przebieg_kv_do_d1.txt || true; git add data/log/przebieg_kv_do_d1.txt || true
+          git config user.name "keura-robot"; git config user.email "robot@keura.eu"
+          git add data/log; git commit -m "KV -> D1: raport" || true
+          git pull --rebase -q || true; git push || true

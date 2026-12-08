@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - run: bash .github/narzedzia/kvd1/instaluj.sh
       - name: Wdrożenie
         run: |
           set -e; mkdir -p data/log; LOG=data/log/worker.txt; : > $LOG
@@ -31,6 +32,13 @@ jobs:
           if [ -z "$KV" ]; then KV=$(curl -s -X POST -H "$H" -H 'content-type: application/json' $A/storage/kv/namespaces -d '{"title":"keura-boty"}' | jq -r '.result.id'); fi
           echo "kv: $KV" >> $LOG
           sed -i "s/__KV_ID__/$KV/" worker/wrangler.toml
+          # 08.12.2026: baza D1 „lapp-kv” (magazyn bota); włączona, gdy w .github/narzedzia/kvd1/WLACZONE jest „keura-boty”
+          D1=$(curl -s -H "$H" "$A/d1/database?per_page=100" | jq -r '.result[]|select(.name=="lapp-kv")|.uuid')
+          if [ -z "$D1" ]; then D1=$(curl -s -X POST -H "$H" -H 'content-type: application/json' $A/d1/database -d '{"name":"lapp-kv"}' | jq -r '.result.uuid'); fi
+          curl -s -X POST -H "$H" -H 'content-type: application/json' "$A/d1/database/$D1/query" -d '{"sql":"CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, b INTEGER DEFAULT 0, exp INTEGER, meta TEXT)"}' | jq -c '{d1_tabela: .success}' >> $LOG
+          MAG=kv; grep -qx keura-boty .github/narzedzia/kvd1/WLACZONE 2>/dev/null && MAG=d1
+          sed -i "s/__D1_ID__/$D1/; s/__MAGAZYN__/$MAG/" worker/wrangler.toml
+          echo "d1: $D1, magazyn: $MAG" >> $LOG
           HOOK=$(printf '%s' "$TG" | sha256sum | cut -c1-48)
           cd worker
           npx --yes wrangler@3.99.0 deploy > /tmp/deploy.txt 2>&1 || true
