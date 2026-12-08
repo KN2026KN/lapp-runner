@@ -1,0 +1,27 @@
+# WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/diag_dpd.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
+name: LAPP - diagnostyka DPD - historia (tylko odczyt)
+permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-v1
+      - run: pip install -q playwright && bash .github/narzedzia/przygotuj.sh chromium
+      - run: python3 robot/diag_dpd.py
+      - name: Zapis
+        if: always()
+        run: |
+          mkdir -p data/log; tail -c 20000 /tmp/przebieg.log 2>/dev/null | grep -viE 'token|secret|passw|hasl|bearer|authorization' > data/log/przebieg_diag_dpd.txt || true; git add data/log/przebieg_diag_dpd.txt || true
+          git config user.name "keura-robot"; git config user.email "robot@keura.eu"
+          git add data/log/diag_dpd.json || true
+          git commit -qm "LAPP: diagnostyka DPD" && (git pull --rebase -q; git push -q) || true
