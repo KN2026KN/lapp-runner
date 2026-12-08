@@ -34,7 +34,7 @@ jobs:
           except Exception: raise SystemExit
           if not isinstance(plan, dict) or not plan.get('data'): raise SystemExit
           d = dt.datetime.strptime(plan['data'], '%d.%m.%Y').date()
-          if d >= dt.date.today(): raise SystemExit   # 18.11.2026 (właściciel): „Упаковано” czyścimy dzień po wysłaniu danych kuriera do magazynu
+          if d > dt.date.today(): raise SystemExit   # 08.12.2026 (właściciel): w dniu planowanego odbioru uznajemy, że kierowca zabrał (wcześniej: dzień później)
           L = json.load(open('dane/odbiory.json', encoding='utf-8'))
           if any(o['data'] == plan['data'] for o in L): raise SystemExit
           # 19.11.2026 (właściciel): odebrane = finalny packing list magazynu (z kolumną „Paleta”), najnowszy; wersje _v2 po wersji bazowej
@@ -43,7 +43,7 @@ jobs:
           def _final(f):
               try: return any(r and 'Paleta' in [str(x) for x in r if x] for r in openpyxl.load_workbook(f, read_only=True, data_only=True)['Packing List'].iter_rows(values_only=True))
               except Exception: return False
-          wsz = sorted(glob.glob('dokumenty/Отгрузка/*/Packing_List_Stockrise_*.xlsx'), key=_k)
+          wsz = sorted(glob.glob('dokumenty/Отгрузка/*/Packing_List_Stockrise_*.xlsx') + glob.glob('dokumenty/Отгрузка/Zapytania/*/Packing_List_Stockrise_*.xlsx'), key=_k)   # 08.12.2026: także lista z prośby o spakowanie (magazyn odsyła tylko skan)
           pl = ([f for f in wsz if _final(f)] or wsz)[-1]
           L.append({'data': plan['data'], 'plik': pl, 'zrodlo': 'dane kuriera wysłane do LAPP z bota', 'palety': plan.get('palety')})
           json.dump(L, open('dane/odbiory.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
