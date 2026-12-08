@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
-      - run: pip install -q openpyxl
+      - run: pip install -q openpyxl reportlab
       - env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
