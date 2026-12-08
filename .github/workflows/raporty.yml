@@ -130,6 +130,10 @@ jobs:
             echo "{\"k\":\"$k\",\"success\":$ok}" | tee -a data/log/raporty.txt
             [ "$ok" = true ] && { sed -i "/^raport:$k /d" dane/kv_hash.txt; echo "$h" >> dane/kv_hash.txt; }
           done
+      - name: Kontrola faktur z zamówieniami (08.12.2026) - informacja do grupy, gdy coś się nie zgadza
+        env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+        run: python3 robot/kontrola_faktur.py | tee data/log/kontrola_faktur.txt || echo 'kontrola_faktur - błąd, dalej'
       - name: Palety (seed z dane/palety.json, tylko gdy w KV brak)
         run: |
           H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
