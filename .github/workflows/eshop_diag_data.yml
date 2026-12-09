@@ -23,4 +23,9 @@ jobs:
         env:
           LAPP_SHOP_LOGIN: ${{ secrets.LAPP_SHOP_LOGIN }}
           LAPP_SHOP_HASLO: ${{ secrets.LAPP_SHOP_HASLO }}
-        run: python eshop_diag_data_wysylki.py
+        run: python eshop_diag_data_wysylki.py 2>&1 | tee ../dane/diag_eshop_data.txt
+      - name: Zapis wyniku (prywatne repo)
+        if: always()
+        run: |
+          git config user.name "keura-robot"; git config user.email "robot@keura.eu"
+          git add dane/diag_eshop_data.txt && git commit -qm "eShop diag: data wysyłki" && (git pull --rebase -q || true) && git push -q || true
