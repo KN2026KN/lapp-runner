@@ -1,0 +1,18 @@
+# WYGENEROWANE z KN2026KN/keura-lapp .github/workflows/podglad_eshop.yml (runner_gen.py) - zmiany robić w prywatnym repo i generować ponownie
+name: LAPP - podgląd odpowiedzi eShop (tylko właściciel)
+permissions: { contents: read, actions: write }
+defaults:
+  run:
+    shell: bash -c "bash -eo pipefail {0} >> /tmp/przebieg.log 2>&1"
+on:
+  workflow_dispatch:
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
+      - run: bash .github/narzedzia/kvd1/instaluj.sh
+      - env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: python3 robot/podglad_eshop.py

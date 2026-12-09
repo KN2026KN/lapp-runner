@@ -45,6 +45,7 @@ on:
       - "LAPP - plan pakowania (Packing List, gdy przesyłki do dnia pakowania wyjechały)"
       - "LAPP - prośba o spakowanie (Excel z WZ dla magazynu)"
       - "LAPP - ponowna wiadomość o paletach (format z WZ)"
+      - "LAPP - podgląd odpowiedzi eShop (tylko właściciel)"
       - "LAPP - podgląd schemy płatności (tylko właściciel)"
       - "LAPP - ponowny szkic zapytania ofertowego"
       - "LAPP - proforma (sprawdzenie, do grupy, stan płatności)"
