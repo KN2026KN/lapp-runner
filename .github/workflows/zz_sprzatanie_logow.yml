@@ -16,6 +16,7 @@ on:
       - "LAPP - diagnostyka zapytań (tylko odczyt)"
       - "LAPP - eShop diagnostyka bota"
       - "LAPP - eShop diagnostyka dokładnej ceny (tylko odczyt)"
+      - "LAPP - eShop data wysyłki (diagnostyka, tylko odczyt)"
       - "LAPP - eShop diagnostyka dostępnej ilości (tylko odczyt)"
       - "LAPP - eShop diagnostyka formatu koszyka (tylko odczyt)"
       - "LAPP - eShop diagnostyka terminu dostawy (tylko odczyt)"
