@@ -138,6 +138,10 @@ jobs:
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
         run: python3 robot/kontrola_faktur.py | tee data/log/kontrola_faktur.txt || echo 'kontrola_faktur - błąd, dalej'
+      - name: Zamknięcia LAPP (10.12.2026) - pozycje przed długim zamknięciem magazynu, decyzje o ogłoszeniach, kalendarz a fakty
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: python3 robot/swieta.py | tee data/log/swieta.txt || echo 'swieta - błąd, dalej'
       - name: Palety (seed z dane/palety.json, tylko gdy w KV brak)
         run: |
           H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
