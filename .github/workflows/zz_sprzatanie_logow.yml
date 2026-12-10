@@ -53,6 +53,7 @@ on:
       - "LAPP - promocje i kody rabatowe (strona LAPP Polska, raz dziennie)"
       - "LAPP - raporty dla bota"
       - "LAPP - kabinet i śledzenie dostaw (tylko odczyt)"
+      - "LAPP - ogłoszenia o zamknięciu (strony LAPP PL i DE, dni robocze)"
       - "LAPP - test wyceny eShop (tylko log)"
       - "LAPP - plik z Telegrama do repo prywatnego"
       - "LAPP - poprawienie wiadomości bota w grupie (edycja, bez usuwania)"
