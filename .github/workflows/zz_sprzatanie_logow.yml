@@ -13,6 +13,7 @@ on:
       - "LAPP - diagnostyka poczty"
       - "LAPP - diagnostyka terminów dostawy (tylko odczyt)"
       - "LAPP - diagnostyka Track & Trace (tylko odczyt)"
+      - "LAPP - diagnostyka zamówienia (tylko odczyt)"
       - "LAPP - diagnostyka zapytań (tylko odczyt)"
       - "LAPP - eShop diagnostyka bota"
       - "LAPP - eShop diagnostyka dokładnej ceny (tylko odczyt)"
