@@ -82,6 +82,9 @@ jobs:
             jq -r '.b64' /tmp/m.json | base64 -d > "$cel" && cp "$cel" /tmp/pdf/ && basename "$cel" >> /tmp/zmaila.txt
             echo "$k" >> dane/kolejka_zrobione.txt; echo "bank (Gmail): $nazwa" | tee -a data/log/raporty.txt
           done
+          # 14.12.2026: potwierdzenia do ponownego odczytu (np. nowy format banku) - plik z dane/potw_ponownie.txt, jeśli jeszcze nie ma go w platnosci.json
+          while IFS= read -r n; do [ -z "$n" ] && continue; jq -e --arg n "$n" 'any(.[]; .plik == $n)' dane/platnosci.json > /dev/null && continue
+            [ -f "$D/$n" ] && cp "$D/$n" /tmp/pdf/ && echo "ponownie: $n" | tee -a data/log/raporty.txt; done < <(cat dane/potw_ponownie.txt 2>/dev/null)
           python3 robot/potwierdzenia.py /tmp/pdf > /tmp/nowe.json 2> /tmp/nie.txt; cat /tmp/nie.txt
           if [ -s /tmp/powtorki.txt ]; then W=$(jq -r .owner_chat_id bot/config.json)
             curl -s -X POST "https://api.telegram.org/bot$TG/sendMessage" -d chat_id=$W --data-urlencode text="♻️ Уже было засчитано раньше, второй раз не считаю: $(head -5 /tmp/powtorki.txt | tr '\n' ';')" > /dev/null; fi
