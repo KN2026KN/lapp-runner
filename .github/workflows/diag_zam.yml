@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v5
         with: { repository: KN2026KN/keura-lapp, token: '${{ secrets.PRIV_TOKEN }}' }
       - run: bash .github/narzedzia/kvd1/instaluj.sh
+      - run: bash .github/narzedzia/kvd1/instaluj.sh
       - env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
