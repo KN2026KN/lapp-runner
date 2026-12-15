@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       wl: { description: 'Tylko właściciel (1) - bez komunikatu w grupie', default: '1' }
-      pin: { description: 'Tylko przypięte menu (1) - bez innych wiadomości', default: '0' }
+      pin: { description: 'usun - usunąć przypięte menu (bez innych wiadomości)', default: '0' }
 jobs:
   j:
     runs-on: ubuntu-latest
