@@ -15,4 +15,4 @@ jobs:
     steps:
       - run: |
           HOOK=$(printf '%s' "${{ secrets.TELEGRAM_TOKEN }}" | sha256sum | cut -c1-48)
-          curl -s -X POST -H "X-Telegram-Bot-Api-Secret-Token: $HOOK" -H "User-Agent: curl/8.5 keura-robot" "https://keura-boty.keura-boty.workers.dev/lapp/menu/odswiez?wl=${{ inputs.wl }}&pin=${{ inputs.pin }}" | grep -o ':"[^"]*"' | tr '\n' ' '
+          curl -s -X POST -H "X-Telegram-Bot-Api-Secret-Token: $HOOK" -H "User-Agent: curl/8.5 keura-robot" "https://keura-boty.keura-boty.workers.dev/lapp/menu/odswiez?wl=${{ inputs.wl }}&pin=${{ inputs.pin }}" | tr -d '0-9'; echo
